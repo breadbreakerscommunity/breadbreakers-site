@@ -11,9 +11,9 @@ export default function Header() {
           <Image
             src={images.logo}
             alt=""
-            width={969}
-            height={472}
-            className="h-8 w-auto sm:h-[38.4px]"
+            width={945}
+            height={448}
+            className="h-12 w-auto sm:h-14"
             priority
           />
           <span className="text-xl font-medium tracking-wide text-cream">
