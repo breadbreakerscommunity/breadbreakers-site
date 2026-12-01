@@ -20,6 +20,44 @@ function fieldClassName() {
   return "w-full rounded-lg border border-brown/20 bg-white px-3 py-2 text-brown-dark outline-none ring-brand/30 focus:ring-2";
 }
 
+async function prepareEventPhoto(file: File): Promise<File> {
+  const bitmap = await createImageBitmap(file).catch(() => null);
+
+  if (!bitmap) {
+    throw new Error(
+      "This photo format isn't supported. Choose a JPEG or PNG.",
+    );
+  }
+
+  const maxEdge = 1600;
+  const scale = Math.min(1, maxEdge / Math.max(bitmap.width, bitmap.height));
+  const width = Math.max(1, Math.round(bitmap.width * scale));
+  const height = Math.max(1, Math.round(bitmap.height * scale));
+  const canvas = document.createElement("canvas");
+  canvas.width = width;
+  canvas.height = height;
+  const context = canvas.getContext("2d");
+
+  if (!context) {
+    bitmap.close();
+    return file;
+  }
+
+  context.drawImage(bitmap, 0, 0, width, height);
+  bitmap.close();
+
+  const blob = await new Promise<Blob | null>((resolve) => {
+    canvas.toBlob(resolve, "image/jpeg", 0.82);
+  });
+
+  if (!blob) {
+    return file;
+  }
+
+  const name = file.name.replace(/\.[^.]+$/, "") || "event-photo";
+  return new File([blob], `${name}.jpg`, { type: "image/jpeg" });
+}
+
 export default function EventEditorForm({
   mode,
   initialValues,
@@ -45,9 +83,9 @@ export default function EventEditorForm({
   }
 
   async function handleImageUpload(event: ChangeEvent<HTMLInputElement>) {
-    const file = event.target.files?.[0];
+    const selected = event.target.files?.[0];
 
-    if (!file) {
+    if (!selected) {
       return;
     }
 
@@ -55,6 +93,7 @@ export default function EventEditorForm({
     setError("");
 
     try {
+      const file = await prepareEventPhoto(selected);
       const formData = new FormData();
       formData.append("file", file);
 
@@ -63,19 +102,23 @@ export default function EventEditorForm({
         body: formData,
       });
 
-      const data = (await response.json()) as {
+      const data = (await response.json().catch(() => null)) as {
         message?: string;
         url?: string;
-      };
+      } | null;
 
-      if (!response.ok || !data.url) {
-        setError(data.message ?? "Unable to upload photo.");
+      if (!response.ok || !data?.url) {
+        setError(data?.message ?? "Unable to upload photo.");
         return;
       }
 
       updateField("image", data.url);
-    } catch {
-      setError("Unable to upload photo.");
+    } catch (uploadError) {
+      setError(
+        uploadError instanceof Error && uploadError.message
+          ? uploadError.message
+          : "Unable to upload photo.",
+      );
     } finally {
       setUploading(false);
       event.target.value = "";
@@ -322,7 +365,7 @@ export default function EventEditorForm({
               )}
             </div>
             <span className="text-xs text-brown">
-              JPEG, PNG, WebP, or GIF up to 5 MB.
+              JPEG, PNG, WebP, or GIF. Large photos are reduced before upload.
             </span>
           </div>
 

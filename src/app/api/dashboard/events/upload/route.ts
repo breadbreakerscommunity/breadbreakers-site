@@ -4,9 +4,10 @@ import { put } from "@vercel/blob";
 import { NextResponse } from "next/server";
 import { requireMasterSession } from "@/lib/auth/server";
 
-const MAX_BYTES = 5 * 1024 * 1024;
+const MAX_BYTES = 4 * 1024 * 1024;
 const ALLOWED_TYPES = new Set([
   "image/jpeg",
+  "image/jpg",
   "image/png",
   "image/webp",
   "image/gif",
@@ -54,7 +55,7 @@ export async function POST(request: Request) {
 
   if (file.size > MAX_BYTES) {
     return NextResponse.json(
-      { message: "Image must be 5 MB or smaller." },
+      { message: "Image must be 4 MB or smaller." },
       { status: 400 },
     );
   }
@@ -64,16 +65,40 @@ export async function POST(request: Request) {
     file.name.replace(/\.[^.]+$/, "") || "event-photo",
   );
   const filename = `${Date.now()}-${baseName}.${extension}`;
+  const contentType = file.type === "image/jpg" ? "image/jpeg" : file.type;
 
-  if (process.env.BLOB_READ_WRITE_TOKEN) {
-    const blob = await put(`events/${filename}`, file, { access: "public" });
-    return NextResponse.json({ url: blob.url });
+  try {
+    if (process.env.BLOB_READ_WRITE_TOKEN) {
+      const blob = await put(`events/${filename}`, file, {
+        access: "public",
+        contentType,
+      });
+      return NextResponse.json({ url: blob.url });
+    }
+
+    if (process.env.VERCEL) {
+      return NextResponse.json(
+        {
+          message:
+            "Photo storage is not connected. In Vercel, open Storage, create a Blob store, connect it to this project, then redeploy.",
+        },
+        { status: 500 },
+      );
+    }
+
+    const uploadsDir = path.join(process.cwd(), "public", "uploads", "events");
+    await mkdir(uploadsDir, { recursive: true });
+    const buffer = Buffer.from(await file.arrayBuffer());
+    await writeFile(path.join(uploadsDir, filename), buffer);
+
+    return NextResponse.json({ url: `/uploads/events/${filename}` });
+  } catch (error) {
+    console.error("Event photo upload failed:", error);
+    const message =
+      error instanceof Error && error.message
+        ? error.message
+        : "Unable to upload photo.";
+
+    return NextResponse.json({ message }, { status: 500 });
   }
-
-  const uploadsDir = path.join(process.cwd(), "public", "uploads", "events");
-  await mkdir(uploadsDir, { recursive: true });
-  const buffer = Buffer.from(await file.arrayBuffer());
-  await writeFile(path.join(uploadsDir, filename), buffer);
-
-  return NextResponse.json({ url: `/uploads/events/${filename}` });
 }
