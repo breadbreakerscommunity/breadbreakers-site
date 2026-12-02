@@ -16,8 +16,14 @@ export default function Header() {
             className="h-12 w-auto sm:h-14"
             priority
           />
-          <span className="text-xl font-medium tracking-wide text-cream">
+          <span className="text-xl font-medium leading-none tracking-wide text-cream">
             BreadBreakers
+            <span
+              className="relative ml-0.5 font-medium tracking-normal"
+              style={{ fontSize: "4.6875px", verticalAlign: "baseline", top: "1px" }}
+            >
+              TM
+            </span>
           </span>
         </Link>
         <NavLinks />
