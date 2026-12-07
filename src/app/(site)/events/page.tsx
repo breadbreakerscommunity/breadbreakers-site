@@ -22,12 +22,12 @@ export default async function EventsPage() {
 
   return (
     <>
-      <section className="bg-brand px-6 pb-28 pt-16 md:pb-36 md:pt-20">
+      <section className="bg-brand px-6 pb-6 pt-16 md:pb-6 md:pt-20">
         <div className="mx-auto max-w-5xl text-center">
           <h1 className="text-3xl font-bold text-cream md:text-4xl">
             Upcoming Reston, VA Events
           </h1>
-          <p className="mt-4 text-lg font-normal italic leading-snug text-cream/80 md:mt-5 md:whitespace-nowrap md:text-xl">
+          <p className="mt-4 text-center text-lg font-normal italic leading-snug text-cream/80 md:mt-5 md:whitespace-nowrap md:text-xl">
             Rebuilding the Town Square, One Table at a Time
           </p>
         </div>
