@@ -9,17 +9,22 @@ export default function WhoWeAre() {
         </h2>
         <p className="text-lg leading-relaxed text-brown md:text-xl">
           In BreadBreakers, we use the ancient space of the dining table to build
-          communities where people can{" "}
-          <span className="font-bold italic">hear</span>, be{" "}
-          <span className="font-bold italic">heard</span>, and{" "}
-          <span className="font-bold italic">know</span> one another.
+          communities where neighbors can actually{" "}
+          <span className="font-bold">see one another</span>.
         </p>
         <p className="mt-6 text-lg leading-relaxed text-brown md:text-xl">
-          In a time of isolation and division, we&apos;re a neighborhood that
-          spans difference, a haven of human togetherness, and a movement for
-          compassionate discourse. Whether breaking bread at the dinner table or
-          gathering in one of a dozen other ways, we rely on curiosity and human
-          connection to work together toward a more whole world.
+          In a time of isolation and division, we believe creating places of
+          intentional <span className="font-bold">connection</span>, curious{" "}
+          <span className="font-bold">conversation</span>, and unconditional{" "}
+          <span className="font-bold">compassion</span> is not only possible -
+          it&apos;s the key to ending the doomloop.
+        </p>
+        <p className="mt-6 text-lg leading-relaxed text-brown md:text-xl">
+          This isn&apos;t just theory. At more than 200 tables across 50+
+          dinners, we&apos;ve brought people across beliefs and backgrounds
+          together for facilitated conversations on everything from life, to
+          spirituality, to politics. We&apos;ve watched strangers turn into
+          neighbors, enemies into friends.
         </p>
         <div className="mt-8">
           <a
@@ -31,6 +36,20 @@ export default function WhoWeAre() {
             Sign up or get involved
           </a>
         </div>
+        <h3 className="mt-8 text-xl font-bold italic text-brown-dark md:text-2xl">
+          Join the Movement
+        </h3>
+        <p className="mt-4 text-lg leading-relaxed text-brown md:text-xl">
+          Ready to be part of building a better town square? Get involved in a
+          BreadBreakers community near you - or partner with us to build a new
+          one of your own.
+        </p>
+        <p className="mt-6 text-lg leading-relaxed text-brown md:text-xl">
+          Whether you&apos;re a faith congregation, a secular organization, or
+          just a couple neighbors who want to make a difference, there&apos;s
+          room for you at the table. You build the community - we&apos;ll train
+          and coach you every step of the way.
+        </p>
       </div>
     </section>
   );
