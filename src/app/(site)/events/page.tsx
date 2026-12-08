@@ -29,6 +29,9 @@ export default async function EventsPage() {
           </h1>
           <p className="mt-4 text-center text-lg font-normal italic leading-snug text-cream/80 md:mt-5 md:whitespace-nowrap md:text-xl">
             Rebuilding the Town Square, One Table at a Time
+            <span className="ml-0.5 align-super text-[0.405em] font-medium not-italic tracking-normal">
+              TM
+            </span>
           </p>
         </div>
       </section>
